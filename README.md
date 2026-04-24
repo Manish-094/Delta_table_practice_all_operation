@@ -124,3 +124,49 @@ This project demonstrates end-to-end data operations using Delta Lake, including
 ```sql
 SELECT * FROM table VERSION AS OF X;
 
+🔸 ACID Transactions
+Atomicity
+Consistency
+Isolation
+Durability
+
+📊 Version Evolution
+Version	Operation	Description
+v0	Initial Load	Base table created
+v1	Append	New records added
+v2	Update	Rows updated using DV
+v3	Optimize	Files compacted
+v4	Delete	Rows logically deleted
+v5	Optimize	DV removed, clean file
+
+⚡ Performance Optimization
+OPTIMIZE → File compaction
+Z-ORDER → Data clustering
+Partitioning → Faster pruning
+Data Skipping → Metadata-based filtering
+
+⚠️ Important Notes
+Serverless compute restricts low retention VACUUM
+Avoid RETAIN 0 HOURS in production
+Always validate before running VACUUM
+
+🔍 How to Run
+Create a Delta table
+Perform append/update/delete operations
+Inspect _delta_log
+Run OPTIMIZE
+Run VACUUM (DRY RUN recommended)
+
+📌 Conclusion
+
+This project provides a deep understanding of Delta Lake internals, including how data is stored, updated, and optimized. It bridges the gap between theoretical concepts and practical implementation.
+
+⭐ Author
+
+Manish Patel
+
+🔗 Future Enhancements
+Implement SCD Type 2 using MERGE
+Add streaming pipeline with Delta
+Integrate with Airflow / orchestration
+Performance benchmarking
